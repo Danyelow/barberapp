@@ -32,7 +32,6 @@ class ReservationAdmin(admin.ModelAdmin):
     )
     date_hierarchy = 'date'
     list_editable = ('status',)
-    list_select_related = ('client', 'barber', 'shop', 'haircut_type')
     list_per_page = 30
     autocomplete_fields = ('client', 'barber', 'shop', 'haircut_type')
     actions = (mark_confirmed, mark_completed, mark_cancelled)

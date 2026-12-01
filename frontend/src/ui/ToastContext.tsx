@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 type ToastTone = 'success' | 'error' | 'info'
@@ -14,19 +14,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Toast[]>([])
   const counter = useRef(0)
 
-  const toast = useCallback((message: string, tone: ToastTone = 'success') => {
+  const toast = (message: string, tone: ToastTone = 'success') => {
     counter.current += 1
     const id = counter.current
     setItems((current) => [...current, { id, message, tone }])
     setTimeout(() => {
       setItems((current) => current.filter((item) => item.id !== id))
     }, 3200)
-  }, [])
-
-  const value = useMemo(() => ({ toast }), [toast])
+  }
 
   return (
-    <ToastContext.Provider value={value}>
+    <ToastContext.Provider value={{ toast }}>
       {children}
       <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex flex-col items-center gap-2 px-4">
         {items.map((item) => (

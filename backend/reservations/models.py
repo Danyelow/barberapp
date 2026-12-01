@@ -99,7 +99,6 @@ class Reservation(models.Model):
             Reservation.objects.filter(barber_id=self.barber_id, date=self.date)
             .exclude(pk=self.pk)
             .exclude(status=self.Status.CANCELLED)
-            .select_related('haircut_type')
         )
         for item in others:
             item_duration = item.haircut_type.duration_minutes if item.haircut_type_id else 30

@@ -7,7 +7,7 @@ RESUMEN DE LOS ÚLTIMOS CAMBIOS
   descripción, porcentaje de descuento, estado activo y fecha límite).
 - La API devuelve la oferta activa dentro de cada peluquería. Si la oferta está
   desactivada o caducada, no se muestra.
-- Los datos de demostración crean ofertas en 4 de las 10 peluquerías de Sevilla
+- Los datos de demostración crean ofertas en 4 peluquerías de demo (Sevilla, Madrid y Barcelona)
   mediante una selección aleatoria reproducible. Volver a ejecutar seed_demo no
   sobrescribe ofertas que hayas cambiado en el admin.
 - Las ofertas se ven en:

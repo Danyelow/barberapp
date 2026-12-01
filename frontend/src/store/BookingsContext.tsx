@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { api } from '../api/api'
 import { useAuth } from '../auth/AuthContext'
@@ -20,17 +20,17 @@ export function BookingsProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState<Booking[]>([])
   const [loading, setLoading] = useState(true)
 
-  const refresh = useCallback(async () => {
+  const refresh = async () => {
+    setLoading(true)
     try {
       const result = await api.bookings()
       setBookings(result)
     } catch {
-      // La sesión o el backend pueden fallar: no dejamos la app bloqueada.
       setBookings([])
     } finally {
       setLoading(false)
     }
-  }, [])
+  }
 
   useEffect(() => {
     if (!ready) return
@@ -39,32 +39,33 @@ export function BookingsProvider({ children }: { children: ReactNode }) {
       setLoading(false)
       return
     }
-    setLoading(true)
     void refresh()
-  }, [ready, user?.id, refresh])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, user?.id])
 
-  const createBooking = useCallback(async (draft: BookingDraft) => {
+  const createBooking = async (draft: BookingDraft) => {
     const created = await api.createBooking(draft)
     setBookings((current) => [created, ...current])
     return created
-  }, [])
+  }
 
-  const cancelBooking = useCallback(async (id: string) => {
+  const cancelBooking = async (id: string) => {
     const updated = await api.updateBookingStatus(id, 'cancelada')
     setBookings((current) => current.map((booking) => (booking.id === id ? updated : booking)))
-  }, [])
+  }
 
-  const updateStatus = useCallback(async (id: string, status: BookingStatus) => {
+  const updateStatus = async (id: string, status: BookingStatus) => {
     const updated = await api.updateBookingStatus(id, status)
     setBookings((current) => current.map((booking) => (booking.id === id ? updated : booking)))
-  }, [])
+  }
 
-  const value = useMemo(
-    () => ({ bookings, loading, refresh, createBooking, cancelBooking, updateStatus }),
-    [bookings, loading, refresh, createBooking, cancelBooking, updateStatus],
+  return (
+    <BookingsContext.Provider
+      value={{ bookings, loading, refresh, createBooking, cancelBooking, updateStatus }}
+    >
+      {children}
+    </BookingsContext.Provider>
   )
-
-  return <BookingsContext.Provider value={value}>{children}</BookingsContext.Provider>
 }
 
 export const useBookings = () => {

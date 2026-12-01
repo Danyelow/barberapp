@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, List, Loader2, LocateFixed, MapPin, Navigation, Tag, X } from 'lucide-react'
 import { api } from '../api/api'
@@ -47,22 +47,15 @@ export function MapPage() {
     setParams(next, { replace: true })
   }
 
-  const displayShops = useMemo(
-    () =>
-      shops.map((shop) => {
-        const services = shop.services.filter((service) => canRequestService(service, user))
-        return services.length && services.length !== shop.services.length
-          ? { ...shop, services }
-          : shop
-      }),
-    [shops, user],
-  )
+  const displayShops = shops.map((shop) => {
+    const services = shop.services.filter((service) => canRequestService(service, user))
+    return services.length && services.length !== shop.services.length
+      ? { ...shop, services }
+      : shop
+  })
 
   const origin = coords ?? USER_LOCATION
-  const orderedShops = useMemo(
-    () => sortShopsByProximity(displayShops, coords ?? USER_LOCATION),
-    [displayShops, coords],
-  )
+  const orderedShops = sortShopsByProximity(displayShops, coords ?? USER_LOCATION)
 
   const shop = displayShops.find((item) => item.id === selectedId) ?? null
   const distance = shop ? distanceKm(origin.lat, origin.lng, shop.lat, shop.lng) : 0
@@ -77,7 +70,7 @@ export function MapPage() {
           ? 'Ubicación desactivada'
           : status === 'unsupported'
             ? 'Ubicación no disponible'
-            : 'Peluquerías en Sevilla'
+            : 'Peluquerías en el mapa'
 
   const subline =
     status === 'granted' && coords
@@ -87,7 +80,7 @@ export function MapPage() {
         : status === 'denied'
           ? 'Actívala en el navegador y pulsa el botón'
           : status === 'unavailable'
-            ? 'No pudimos ubicarte · mostrando Sevilla'
+            ? 'No pudimos ubicarte · mostrando mapa general'
             : status === 'unsupported'
               ? 'Tu navegador no permite geolocalización'
               : `${shops.length} peluquerías en el mapa · ofertas destacadas`

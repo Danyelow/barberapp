@@ -5,7 +5,6 @@ from django.utils import timezone
 
 
 class EmailUserManager(BaseUserManager):
-    """Permite crear barberos/as usando el email como identificador principal."""
 
     def create_user(self, email, password=None, **extra_fields):
         if not email:
@@ -41,7 +40,6 @@ class BarberShop(models.Model):
         max_length=10,
         choices=Type.choices,
         default=Type.MEN,
-        help_text='Hombres, mujeres o unisex. Se usa para filtrar el catálogo.',
     )
     city = models.CharField('ciudad', max_length=80, default='Sevilla')
     address = models.CharField('dirección', max_length=255, blank=True)
@@ -53,7 +51,6 @@ class BarberShop(models.Model):
         srid=4326,
         null=True,
         blank=True,
-        help_text='Punto GPS en WGS84. Puedes moverlo en el mapa del formulario.',
     )
     opening_time = models.TimeField('hora de apertura', null=True, blank=True)
     closing_time = models.TimeField('hora de cierre', null=True, blank=True)
@@ -61,14 +58,12 @@ class BarberShop(models.Model):
         'días cerrados',
         max_length=20,
         blank=True,
-        help_text='Números separados por comas: 0=domingo, 1=lunes… 6=sábado.',
     )
 
     cover_url = models.URLField(
         'imagen de portada',
         blank=True,
         max_length=500,
-        help_text='URL pública de una imagen (Unsplash, Wikimedia…).',
     )
     rating = models.DecimalField(
         'valoración',
@@ -87,7 +82,6 @@ class BarberShop(models.Model):
         'etiquetas',
         max_length=255,
         blank=True,
-        help_text='Separadas por comas. Ej.: Fade, Color, Navaja.',
     )
     created_at = models.DateTimeField('creada', auto_now_add=True)
     updated_at = models.DateTimeField('actualizada', auto_now=True)
@@ -125,7 +119,6 @@ class Barber(AbstractUser):
         max_length=150,
         unique=True,
         blank=True,
-        help_text='Si lo dejas vacío se usará el email. Solo es un identificador interno.',
     )
     email = models.EmailField('email (para entrar)', unique=True)
     shop = models.ForeignKey(
@@ -192,7 +185,6 @@ class HaircutType(models.Model):
     only_for_men = models.BooleanField(
         'solo para hombres (barba)',
         default=False,
-        help_text='Marca los arreglos o afeitados de barba. Las clientas no los verán.',
     )
 
     class Meta:
@@ -205,11 +197,6 @@ class HaircutType(models.Model):
 
 
 class Offer(models.Model):
-    """Oferta visible en la ficha de una peluquería.
-
-    Solo puede existir una oferta por peluquería. Para cambiarla, edita esta
-    ficha o desactívala y crea otra.
-    """
 
     shop = models.OneToOneField(
         BarberShop,
@@ -220,12 +207,10 @@ class Offer(models.Model):
     title = models.CharField(
         'título',
         max_length=120,
-        help_text='Ej.: 20 % en tu primer corte.',
     )
     description = models.TextField(
         'descripción',
         blank=True,
-        help_text='Condiciones breves que verá el cliente.',
     )
     discount_percent = models.PositiveSmallIntegerField(
         'descuento (%)',
@@ -237,7 +222,6 @@ class Offer(models.Model):
         'válida hasta',
         null=True,
         blank=True,
-        help_text='Déjalo vacío si la oferta no caduca.',
     )
     created_at = models.DateTimeField('creada', auto_now_add=True)
     updated_at = models.DateTimeField('actualizada', auto_now=True)

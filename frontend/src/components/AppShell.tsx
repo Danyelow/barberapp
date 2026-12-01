@@ -89,9 +89,6 @@ function DesktopSidebar() {
       <div className="mt-7 flex items-center gap-2 rounded-2xl bg-ink-50 px-3 py-2 text-[11px] text-ink-500 ring-1 ring-ink-100">
         <Monitor className="size-3.5 text-brand-600" aria-hidden />
         <span className="font-semibold text-ink-700">Vista PC</span>
-        <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink-500">
-          PWA
-        </span>
       </div>
 
       <nav aria-label="Navegación principal" className="mt-5 space-y-1">
@@ -237,8 +234,8 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid min-h-[calc(100dvh-2.5rem)] w-full max-w-6xl overflow-hidden rounded-[32px] bg-stone-50 shadow-2xl lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.05fr_0.95fr]">
           <aside className="relative hidden overflow-hidden bg-ink-950 p-10 text-white lg:flex lg:flex-col lg:justify-between">
             <img
-              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=80"
-              alt="Interior de una barbería clásica"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Barbershop_In_Iran_-_Barber,_Hairdresser_11.jpg?width=1200"
+              alt="Barbero trabajando en una barbería"
               className="absolute inset-0 size-full object-cover opacity-45"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-ink-950/40 via-ink-950/55 to-ink-950/95" />

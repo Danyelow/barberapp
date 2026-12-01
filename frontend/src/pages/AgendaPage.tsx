@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { CalendarClock, CheckCircle2, History, Scissors, TrendingUp } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
@@ -24,40 +24,25 @@ export function AgendaPage() {
   const today = toISODate(new Date())
   const shopName = user?.barbershopName ?? 'Sin peluquería'
 
-  const mine = useMemo(
-    () => bookings.filter((booking) => booking.barberId === user?.barberId),
-    [bookings, user?.barberId],
-  )
+  const mine = bookings.filter((booking) => booking.barberId === user?.barberId)
 
-  const todayList = useMemo(
-    () =>
-      mine
-        .filter((booking) => booking.date === today && booking.status !== 'cancelada')
-        .sort((a, b) => a.time.localeCompare(b.time)),
-    [mine, today],
-  )
+  const todayList = mine
+    .filter((booking) => booking.date === today && booking.status !== 'cancelada')
+    .sort((a, b) => a.time.localeCompare(b.time))
 
-  const upcomingList = useMemo(
-    () =>
-      mine
-        .filter(
-          (booking) =>
-            booking.date > today && (booking.status === 'pendiente' || booking.status === 'confirmada'),
-        )
-        .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`)),
-    [mine, today],
-  )
+  const upcomingList = mine
+    .filter(
+      (booking) =>
+        booking.date > today && (booking.status === 'pendiente' || booking.status === 'confirmada'),
+    )
+    .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
 
-  const historyList = useMemo(
-    () =>
-      mine
-        .filter(
-          (booking) =>
-            booking.date < today || booking.status === 'completada' || booking.status === 'cancelada',
-        )
-        .sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`)),
-    [mine, today],
-  )
+  const historyList = mine
+    .filter(
+      (booking) =>
+        booking.date < today || booking.status === 'completada' || booking.status === 'cancelada',
+    )
+    .sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`))
 
   const pending = mine.filter((booking) => booking.status === 'pendiente').length
   const revenue = mine

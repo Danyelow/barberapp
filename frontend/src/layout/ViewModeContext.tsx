@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 const AUTO_DESKTOP_QUERY = '(min-width: 1024px)'
@@ -22,7 +22,6 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
     const minMedia = window.matchMedia(DESKTOP_MIN_QUERY)
     const handleAuto = (event: MediaQueryListEvent) => setAutoDesktop(event.matches)
     const handleMin = (event: MediaQueryListEvent) => setCanUseDesktop(event.matches)
-
     setAutoDesktop(autoMedia.matches)
     setCanUseDesktop(minMedia.matches)
     autoMedia.addEventListener('change', handleAuto)
@@ -39,9 +38,7 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.view = isDesktop ? 'desktop' : 'mobile'
   }, [isDesktop])
 
-  const value = useMemo(() => ({ isDesktop }), [isDesktop])
-
-  return <ViewModeContext.Provider value={value}>{children}</ViewModeContext.Provider>
+  return <ViewModeContext.Provider value={{ isDesktop }}>{children}</ViewModeContext.Provider>
 }
 
 export const useViewMode = () => {

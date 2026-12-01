@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -68,18 +68,13 @@ export function DiscoverPage() {
     }
   }, [query])
 
-  const visible = useMemo(() => {
-    const from = coords ?? USER_LOCATION
-    return sortShopsByProximity(
-      shops.filter((shop) => shopType === 'todos' || shop.shopType === shopType),
-      from,
-    )
-  }, [shops, shopType, coords])
+  const from = coords ?? USER_LOCATION
+  const visible = sortShopsByProximity(
+    shops.filter((shop) => shopType === 'todos' || shop.shopType === shopType),
+    from,
+  )
 
-  const offersNearby = useMemo(() => {
-    const from = coords ?? USER_LOCATION
-    return nearbyOffers(visible, from).slice(0, 4)
-  }, [visible, coords])
+  const offersNearby = nearbyOffers(visible, from).slice(0, 4)
 
   const locating = status === 'requesting'
   const typeLabel =
@@ -91,10 +86,10 @@ export function DiscoverPage() {
           ? 'peluquerías de mujeres'
           : 'peluquerías unisex'
 
-  const nextBooking = useMemo(() => {
-    if (!user || user.role !== 'cliente') return null
+  let nextBooking: (typeof bookings)[number] | undefined
+  if (user && user.role === 'cliente') {
     const today = toISODate(new Date())
-    return bookings
+    nextBooking = bookings
       .filter(
         (booking) =>
           booking.userId === user.id &&
@@ -102,7 +97,7 @@ export function DiscoverPage() {
           (booking.status === 'pendiente' || booking.status === 'confirmada'),
       )
       .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0]
-  }, [bookings, user])
+  }
 
   return (
     <div className="pb-28">
@@ -253,7 +248,7 @@ export function DiscoverPage() {
                   ? 'Buscando peluquerías…'
                   : locating
                     ? 'Buscando tu ubicación…'
-                    : `${visible.length} ${typeLabel} ${coords ? 'ordenadas por cercanía y ofertas' : 'en Sevilla'}`}
+                    : `${visible.length} ${typeLabel} ${coords ? 'ordenadas por cercanía y ofertas' : 'disponibles'}`}
               </p>
             </div>
             <button

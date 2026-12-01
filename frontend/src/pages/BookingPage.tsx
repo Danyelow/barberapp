@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
@@ -86,11 +86,8 @@ export function BookingPage() {
 
   const service = shop && serviceId ? shop.services.find((item) => item.id === serviceId) : undefined
   const barber = shop && barberId ? shop.barbers.find((item) => item.id === barberId) : undefined
-  const days = useMemo(() => nextDays(14), [])
-  const availableServices = useMemo(
-    () => (shop ? shop.services.filter((item) => canRequestService(item, user)) : []),
-    [shop, user],
-  )
+  const days = nextDays(14)
+  const availableServices = shop ? shop.services.filter((item) => canRequestService(item, user)) : []
 
   useEffect(() => {
     setTime('')
@@ -125,15 +122,15 @@ export function BookingPage() {
     }
   }, [shop?.id, barberId, date])
 
-  const slots = useMemo(() => {
-    if (!shop || !service || !barberId) return []
-    return getSlots({
-      shop,
-      date: parseISODate(date),
-      durationMin: service.durationMin,
-      busy: busySlots,
-    })
-  }, [shop, service, barberId, date, busySlots])
+  const slots =
+    shop && service && barberId
+      ? getSlots({
+          shop,
+          date: parseISODate(date),
+          durationMin: service.durationMin,
+          busy: busySlots,
+        })
+      : []
 
   if (loadingShop) {
     return (

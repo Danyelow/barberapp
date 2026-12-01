@@ -17,7 +17,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(help_text='Ej.: 20 % en tu primer corte.', max_length=120, verbose_name='título')),
-                ('description', models.TextField(blank=True, help_text='Condiciones breves que verá el cliente.', verbose_name='descripción')),
+                ('description', models.TextField(blank=True, verbose_name='descripción')),
                 ('discount_percent', models.PositiveSmallIntegerField(default=15, validators=[django.core.validators.MinValueValidator(5), django.core.validators.MaxValueValidator(80)], verbose_name='descuento (%)')),
                 ('active', models.BooleanField(default=True, verbose_name='activa')),
                 ('valid_until', models.DateField(blank=True, help_text='Déjalo vacío si la oferta no caduca.', null=True, verbose_name='válida hasta')),

@@ -95,7 +95,6 @@ class OfferAdmin(admin.ModelAdmin):
     list_display = ('title', 'shop', 'discount_percent', 'active', 'valid_until')
     list_filter = ('active', 'valid_until')
     search_fields = ('title', 'description', 'shop__name')
-    list_select_related = ('shop',)
     autocomplete_fields = ('shop',)
     list_per_page = 20
     save_on_top = True
@@ -108,7 +107,6 @@ class BarberAdmin(UserAdmin):
     list_display = ('display_name', 'email', 'shop', 'speciality', 'is_active')
     list_filter = ('shop', 'is_active')
     search_fields = ('first_name', 'last_name', 'email', 'phone', 'shop__name')
-    list_select_related = ('shop',)
     list_per_page = 20
     save_on_top = True
     ordering = ('first_name', 'last_name', 'email')
@@ -173,7 +171,6 @@ class HaircutTypeAdmin(admin.ModelAdmin):
     list_display = ('name', 'shop', 'price', 'duration_minutes', 'only_for_men')
     list_filter = ('shop', 'only_for_men')
     search_fields = ('name', 'shop__name')
-    list_select_related = ('shop',)
     list_per_page = 30
     autocomplete_fields = ('shop',)
 

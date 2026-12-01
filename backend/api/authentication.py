@@ -15,12 +15,6 @@ def issue_token(user):
 
 
 class BearerAuthentication(BaseAuthentication):
-    """Autenticación por token firmado para la API de la PWA.
-
-    No usamos las sesiones de Django porque `Client` y `Barber` son modelos
-    separados del usuario que protege el admin. El token evita además problemas
-    de CSRF entre Vite y Django.
-    """
 
     def authenticate_header(self, request):
         return 'Bearer'
@@ -42,11 +36,8 @@ class BearerAuthentication(BaseAuthentication):
             raise AuthenticationFailed('La sesión ha caducado. Vuelve a entrar.') from exc
 
         model = Barber if payload.get('kind') == 'barber' else Client
-        queryset = model.objects.all()
-        if model is Barber:
-            queryset = queryset.select_related('shop')
         try:
-            user = queryset.get(pk=payload.get('id'), is_active=True)
+            user = model.objects.get(pk=payload.get('id'), is_active=True)
         except model.DoesNotExist as exc:
             raise AuthenticationFailed('La cuenta ya no está disponible.') from exc
 

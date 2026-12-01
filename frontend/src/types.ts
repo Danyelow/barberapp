@@ -8,12 +8,7 @@ export type User = {
   email: string
   phone: string
   role: Role
-  /**
-   * Género autodeclarado en el registro. Sin él, los servicios de barba
-   * (solo para hombres) no están disponibles.
-   */
   gender?: Gender
-  /** Solo si role === 'barbero' */
   barberId?: string
   barbershopId?: string
   barbershopName?: string
@@ -39,7 +34,6 @@ export type Booking = {
   status: BookingStatus
   notes?: string
   createdAt: string
-  /** Datos visibles que devuelve la API para no depender del catálogo local. */
   barbershopName?: string
   barbershopCover?: string
   barberName?: string

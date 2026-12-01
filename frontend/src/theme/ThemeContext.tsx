@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 export type ThemePreference = 'system' | 'light' | 'dark'
@@ -11,14 +11,11 @@ function readPreference(): ThemePreference {
   try {
     const value = localStorage.getItem(STORAGE_KEY)
     if (value === 'light' || value === 'dark' || value === 'system') return value
-  } catch {
-    /* almacenamiento no disponible */
-  }
+  } catch {}
   return 'system'
 }
 
-const systemIsDark = () =>
-  typeof window !== 'undefined' && window.matchMedia(DARK_QUERY).matches
+const systemIsDark = () => typeof window !== 'undefined' && window.matchMedia(DARK_QUERY).matches
 
 type ThemeContextValue = {
   preference: ThemePreference
@@ -36,7 +33,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const media = window.matchMedia(DARK_QUERY)
     const handleChange = (event: MediaQueryListEvent) => setSystemDark(event.matches)
-
     setSystemDark(media.matches)
     media.addEventListener('change', handleChange)
     return () => media.removeEventListener('change', handleChange)
@@ -48,33 +44,28 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = resolvedTheme
     document.documentElement.style.colorScheme = resolvedTheme
-
     const themeMeta = document.querySelector('meta[name="theme-color"]')
     themeMeta?.setAttribute('content', resolvedTheme === 'dark' ? '#14120f' : '#f7f6f4')
     const schemeMeta = document.querySelector('meta[name="color-scheme"]')
     schemeMeta?.setAttribute('content', resolvedTheme === 'dark' ? 'dark' : 'light')
   }, [resolvedTheme])
 
-  const setPreference = useCallback((value: ThemePreference) => {
+  const setPreference = (value: ThemePreference) => {
     setPreferenceState(value)
     try {
       localStorage.setItem(STORAGE_KEY, value)
-    } catch {
-      /* almacenamiento no disponible */
-    }
-  }, [])
+    } catch {}
+  }
 
-  const toggleTheme = useCallback(() => {
-    const next = resolvedTheme === 'dark' ? 'light' : 'dark'
-    setPreference(next)
-  }, [resolvedTheme, setPreference])
+  const toggleTheme = () => {
+    setPreference(resolvedTheme === 'dark' ? 'light' : 'dark')
+  }
 
-  const value = useMemo(
-    () => ({ preference, resolvedTheme, setPreference, toggleTheme }),
-    [preference, resolvedTheme, setPreference, toggleTheme],
+  return (
+    <ThemeContext.Provider value={{ preference, resolvedTheme, setPreference, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
   )
-
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
 export const useTheme = () => {

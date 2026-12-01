@@ -36,7 +36,6 @@ class Client(AbstractUser):
         max_length=150,
         unique=True,
         blank=True,
-        help_text='Si lo dejas vacío se usará el email. Solo es un identificador interno.',
     )
     email = models.EmailField('email (para entrar)', unique=True)
     phone = models.CharField('teléfono', max_length=20, blank=True)
@@ -45,7 +44,6 @@ class Client(AbstractUser):
         max_length=20,
         choices=Gender.choices,
         blank=True,
-        help_text='Género autodeclarado. Solo los hombres ven los servicios de barba.',
     )
     preferred_barber = models.ForeignKey(
         'barbers.Barber',

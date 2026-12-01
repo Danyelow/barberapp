@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { api } from '../api/api'
 import type { RegisterInput } from '../api/api'
@@ -20,7 +20,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let alive = true
-    void api.restoreSession().then((nextUser) => {
+    api.restoreSession().then((nextUser) => {
       if (!alive) return
       setUser(nextUser)
       setReady(true)
@@ -36,29 +36,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('barberapp:unauthorized', handleUnauthorized)
   }, [])
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = async (email: string, password: string) => {
     const nextUser = await api.login(email, password)
     setUser(nextUser)
     return nextUser
-  }, [])
+  }
 
-  const register = useCallback(async (input: RegisterInput) => {
+  const register = async (input: RegisterInput) => {
     const nextUser = await api.register(input)
     setUser(nextUser)
     return nextUser
-  }, [])
+  }
 
-  const logout = useCallback(() => {
+  const logout = () => {
     void api.logout()
     setUser(null)
-  }, [])
+  }
 
-  const value = useMemo(
-    () => ({ user, ready, login, register, logout }),
-    [user, ready, login, register, logout],
+  return (
+    <AuthContext.Provider value={{ user, ready, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
   )
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
 export const useAuth = () => {

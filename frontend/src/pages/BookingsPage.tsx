@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { CalendarDays, History, Scissors } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
@@ -23,34 +23,23 @@ export function BookingsPage() {
   const [busyId, setBusyId] = useState<string | null>(null)
 
   const today = toISODate(new Date())
-  const mine = useMemo(
-    () => bookings.filter((booking) => booking.userId === user?.id),
-    [bookings, user?.id],
-  )
+  const mine = bookings.filter((booking) => booking.userId === user?.id)
 
-  const upcoming = useMemo(
-    () =>
-      mine
-        .filter(
-          (booking) =>
-            (booking.status === 'pendiente' || booking.status === 'confirmada') && booking.date >= today,
-        )
-        .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`)),
-    [mine, today],
-  )
+  const upcoming = mine
+    .filter(
+      (booking) =>
+        (booking.status === 'pendiente' || booking.status === 'confirmada') && booking.date >= today,
+    )
+    .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
 
-  const history = useMemo(
-    () =>
-      mine
-        .filter(
-          (booking) =>
-            booking.status === 'completada' ||
-            booking.status === 'cancelada' ||
-            ((booking.status === 'pendiente' || booking.status === 'confirmada') && booking.date < today),
-        )
-        .sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`)),
-    [mine, today],
-  )
+  const history = mine
+    .filter(
+      (booking) =>
+        booking.status === 'completada' ||
+        booking.status === 'cancelada' ||
+        ((booking.status === 'pendiente' || booking.status === 'confirmada') && booking.date < today),
+    )
+    .sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`))
 
   const list = tab === 'proximas' ? upcoming : history
 

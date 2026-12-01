@@ -22,8 +22,7 @@ cita. Monorepo con:
   solo están disponibles para quien elige **Hombre**; el resto de personas no ven ese apartado ni en
   la ficha ni en el flujo de reserva.
 - **Tres tipos de peluquería:** el inicio permite filtrar por **Hombres**, **Mujeres** y **Unisex**.
-  Los datos de demo incluyen 10 establecimientos repartidos por barrios reales de Sevilla (Triana,
-  Santa Cruz, El Arenal, Macarena, Los Remedios, Nervión, Alameda y La Cartuja).
+  Los datos de demo incluyen establecimientos repartidos por Sevilla, Madrid y Barcelona, cada uno con su especialidad visible.
 - **Mapa con geolocalización:** al abrir el mapa o el inicio se solicita la ubicación real, se
   ordenan las peluquerías por distancia y se muestran los estados de permiso denegado, error y
   reintento. Si no hay ubicación, se usa el centro de Sevilla como respaldo.
@@ -299,7 +298,7 @@ El build ejecuta el typecheck de TypeScript y genera la PWA.
 | `npm run preview` | `frontend/` | Sirve el build para probar la PWA |
 | `python manage.py check` | `backend/` | Comprueba Django y las librerías geoespaciales |
 | `python manage.py migrate` | `backend/` | Aplica las migraciones |
-| `python manage.py seed_demo` | `backend/` | Crea/actualiza los datos ficticios de Sevilla |
+| `python manage.py seed_demo` | `backend/` | Crea/actualiza los datos ficticios de demo (Sevilla, Madrid y Barcelona) |
 | `python manage.py test` | `backend/` | Ejecuta los tests |
 | `python manage.py runserver` | `backend/` | API/Admin en el puerto 8000 |
 | `docker compose up -d db` | raíz | Levanta PostgreSQL (opcional, sin PostGIS) |

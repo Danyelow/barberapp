@@ -76,7 +76,7 @@ export function ProfilePage() {
         <section className="overflow-hidden rounded-3xl bg-white ring-1 ring-ink-200/70">
           <button
             type="button"
-            onClick={() => toast('Documentación y soporte: próximamente.', 'info')}
+            onClick={() => toast('Realizada por Daniel Mármol. Email: dmarmol.ilerna@gmail.com', 'info')}
             className="flex w-full items-center gap-3 border-b border-ink-100 px-4 py-3.5 text-left transition hover:bg-ink-50"
           >
             <span className="grid size-9 place-items-center rounded-xl bg-ink-100 text-ink-700">

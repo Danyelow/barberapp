@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   BadgeCheck,
@@ -57,15 +57,16 @@ export function BarbershopPage() {
     }
   }, [id])
 
-  const openNow = useMemo(() => {
-    if (!shop) return false
+  let openNow = false
+  if (shop) {
     const now = new Date()
-    if (shop.closedDays.includes(now.getDay())) return false
-    const [openH, openM] = shop.opensAt.split(':').map(Number)
-    const [closeH, closeM] = shop.closesAt.split(':').map(Number)
-    const minutes = now.getHours() * 60 + now.getMinutes()
-    return minutes >= openH * 60 + openM && minutes <= closeH * 60 + closeM
-  }, [shop])
+    if (!shop.closedDays.includes(now.getDay())) {
+      const [openH, openM] = shop.opensAt.split(':').map(Number)
+      const [closeH, closeM] = shop.closesAt.split(':').map(Number)
+      const minutes = now.getHours() * 60 + now.getMinutes()
+      openNow = minutes >= openH * 60 + openM && minutes <= closeH * 60 + closeM
+    }
+  }
 
   const share = async () => {
     const url = window.location.href
