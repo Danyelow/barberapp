@@ -65,9 +65,11 @@ def login_view(request):
     if not email or not password:
         return fail('Escribe tu email y tu contraseña.')
 
-    user = Client.objects.filter(email__iexact=email).first()
+    user = Client.objects.select_related('preferred_barber__shop').filter(
+        email__iexact=email
+    ).first()
     if user is None:
-        user = Barber.objects.filter(email__iexact=email).first()
+        user = Barber.objects.select_related('shop').filter(email__iexact=email).first()
 
     if user is None or not user.check_password(password):
         return fail('Email o contraseña incorrectos.')
@@ -126,13 +128,19 @@ def me_view(request):
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def logout_view(_request):
+    # Los tokens son autocontenidos: el cliente los elimina. El endpoint existe
+    # para que el frontend tenga un cierre de sesión explícito y comprobable.
     return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 @api_view(['GET'])
 def shops_view(request):
     query = str(request.query_params.get('q', '')).strip()
-    shops = BarberShop.objects.all().order_by('name')
+    shops = (
+        BarberShop.objects
+        .all()
+        .order_by('name')
+    )
     if query:
         shops = shops.filter(
             Q(name__icontains=query)
@@ -148,7 +156,10 @@ def shops_view(request):
 
 @api_view(['GET'])
 def shop_detail_view(_request, pk):
-    shop = get_object_or_404(BarberShop, pk=pk)
+    shop = get_object_or_404(
+        BarberShop.objects,
+        pk=pk,
+    )
     return Response(shop_payload(shop))
 
 
@@ -208,6 +219,7 @@ def availability_view(request):
 def bookings_view(request):
     if request.method == 'GET':
         qs = Reservation.objects.all()
+        
         if is_client(request.user):
             qs = qs.filter(client=request.user)
         else:
@@ -275,6 +287,7 @@ def bookings_view(request):
             date=day,
         )
         .exclude(status=Reservation.Status.CANCELLED)
+        .select_related('haircut_type')
     )
     start = _minutes(hour)
     end = start + service.duration_minutes
